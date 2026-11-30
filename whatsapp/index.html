@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075e54">
+<meta name="description" content="Yaseenis ஸலவாத்து மையம் — இரண்டு Live Salawath Counter-களில் இணையுங்கள்.">
+<title>Yaseenis | WhatsApp Green Salawath Hub</title>
+<style>
+:root{--green:#075e54;--green2:#128c7e;--mint:#25d366;--deep:#063b34;--cream:#f3fbf7;--gold:#e8c66b;--ink:#143a33;--muted:#607a72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Noto Sans Tamil",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 4%,#d5f7e4 0,transparent 30%),linear-gradient(155deg,#f7fffa,#e9f7ef 50%,#f8fbf7)}
+a{color:inherit}.top{position:relative;overflow:hidden;padding:24px 18px 46px;color:white;background:linear-gradient(135deg,#064b43,#087c69 58%,#18a77b);border-radius:0 0 34px 34px;box-shadow:0 15px 35px #075e5428}
+.top:before,.top:after{content:"";position:absolute;border:1px solid #ffffff26;border-radius:50%;pointer-events:none}.top:before{width:290px;height:290px;right:-80px;top:-160px}.top:after{width:210px;height:210px;right:8px;top:-130px}
+.nav{max-width:960px;margin:auto;display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.logo3d{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:21px;background:radial-gradient(circle at 28% 18%,#8affbb 0,#25d366 20%,#128c7e 56%,#064b43 100%);border:2px solid #c7ffe0;box-shadow:inset 0 4px 8px #ffffff9c,inset 0 -8px 12px #003c3299,0 5px 0 #03483f,0 12px 20px #002f2866;transform:perspective(400px) rotateY(-12deg) rotateX(8deg);color:white;font-size:34px;text-shadow:0 3px 3px #004d3c}
+.brand{font-size:21px;font-weight:850;letter-spacing:.04em}.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.13em;color:#c9ffe0}
+.hero{max-width:960px;margin:36px auto 0;text-align:center;position:relative;z-index:1}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #c9ffe06b;background:#ffffff13;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:750;letter-spacing:.07em}.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:16px 0 10px}.hero p{max-width:690px;margin:auto;color:#e1fff0;line-height:1.85;font-size:15px}
+.wrap{width:min(960px,calc(100% - 28px));margin:28px auto 55px}.intro{text-align:center;margin:0 auto 22px}.intro h2{font-size:clamp(22px,4vw,29px);color:var(--green);margin:0 0 7px}.intro p{margin:0;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.counter{position:relative;overflow:hidden;background:linear-gradient(145deg,#ffffff,#f1fff7);border:1px solid #cce9d8;border-radius:25px;padding:22px;box-shadow:0 8px 0 #d1eadb,0 17px 35px #0b5b4312;transition:transform .2s,box-shadow .2s}.counter:hover{transform:translateY(-4px);box-shadow:0 11px 0 #c4e4d0,0 24px 38px #0b5b4320}.counter:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-70px;background:radial-gradient(circle,#25d36628,transparent 70%);pointer-events:none}.counter-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;z-index:1}.counter-icon{width:52px;height:52px;display:grid;place-items:center;flex:none;border-radius:17px;background:linear-gradient(145deg,#2be879,#087d62);color:white;font-size:25px;box-shadow:inset 0 3px 6px #ffffff75,0 5px 0 #075a48,0 9px 15px #075e542e}.tag{font-size:10px;color:#0c8060;font-weight:800;letter-spacing:.1em}.counter h3{font-size:20px;line-height:1.35;margin:2px 0;color:#07584b}.arabic{font-family:"Times New Roman",serif;color:#b1842c;font-size:21px;direction:rtl;text-align:center;margin:15px 0}.desc{font-size:13px;color:#526f65;line-height:1.75;min-height:47px}.target{margin:16px 0;padding:13px;border-radius:15px;background:#e8f8ef;border:1px solid #d0ecdc}.target strong{display:block;color:#075e54;font-size:27px;font-variant-numeric:tabular-nums}.target span{font-size:11px;color:#668076}.features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 18px}.features span{font-size:11px;color:#42685a;background:#f0f8f2;border:1px solid #e0eee4;border-radius:10px;padding:8px}.open{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;padding:14px 16px;border-radius:14px;text-decoration:none;color:white;font-weight:800;background:linear-gradient(120deg,#20c96b,#087c61);box-shadow:0 4px 0 #075746,0 9px 18px #075e5422}.open:active{transform:translateY(3px);box-shadow:0 1px 0 #075746}
+.info{margin-top:22px;padding:20px;border-radius:22px;background:linear-gradient(145deg,#075e54,#063b34);color:#e9fff2;box-shadow:0 14px 28px #075e5422}.info h2{margin:0 0 9px;font-size:20px;color:#c7ffe0}.info p{margin:0;line-height:1.8;font-size:13px;color:#ddf8e8}.info .note{display:block;margin-top:10px;color:#b5e6ca;font-size:11px}
+footer{text-align:center;padding:20px;color:#638176;font-size:12px}footer a{color:#087c61;text-decoration:none;font-weight:700}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.counter{padding:19px}.hero{margin-top:27px}.wrap{margin-top:23px}.desc{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="nav"><div class="logo3d" aria-hidden="true">۞</div><div class="brand">YASEENIS <small>SALAWATH • LIVE COUNTERS</small></div></div>
+ <div class="hero"><span class="pill">🟢 WHATSAPP GREEN • YASEENIS</span><h1>ஸலவாத்து மையம்</h1><p>அன்புடன் ஸலவாத்து சொல்லி நன்மையைப் பகிர்வோம். கீழே உள்ள இரண்டு Live Counter-களில் ஒன்றைத் தேர்ந்தெடுத்து, உங்கள் எண்ணிக்கையைச் சேர்த்து, மொத்த முன்னேற்றத்தையும் தினசரி அறிக்கைகளையும் பாருங்கள்.</p></div>
+</header>
+<main class="wrap">
+ <section class="intro"><h2>உங்களுக்கு விருப்பமான Counter-ஐத் தேர்ந்தெடுக்கவும்</h2><p>ஒவ்வொரு Counter-க்கும் தனித்தனி கணக்கு மற்றும் இலக்கு உள்ளது. பழைய Live Counter-களே திறக்கப்படும்; அவற்றின் தரவுகள் அப்படியே பாதுகாக்கப்படும்.</p></section>
+ <section class="grid" aria-label="Salawath live counters">
+  <article class="counter">
+   <div class="counter-head"><div class="counter-icon">☾</div><div><div class="tag">COUNTER 01 • UROOS MUBARAK</div><h3>உரூஸ் முபாரக் – மாபெரும் ஸலவாத்து மஜ்லிஸ்</h3></div></div>
+   <div class="arabic" lang="ar">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَالْآلِ وَالصَّحْبِ وَسَلِّمْ</div>
+   <p class="desc">உரூஸ் முபாரக் நிகழ்வை முன்னிட்டு நடைபெறும் பொது ஸலவாத்து முயற்சியில் இணையுங்கள்.</p>
+   <div class="target"><strong>1,000,000</strong><span>பொது இலக்கு • PUBLIC TARGET</span></div>
+   <div class="features"><span>🔢 தனிப்பட்ட எண்ணிக்கை</span><span>📊 மொத்த முன்னேற்றம்</span><span>🏆 Top Users</span><span>🟢 Online Visitors</span><span>📍 நகர விவரங்கள்</span><span>📅 Daily Report</span></div>
+   <a class="open" href="/salawath/">Counter திறக்கவும் <span>↗</span></a>
+  </article>
+  <article class="counter">
+   <div class="counter-head"><div class="counter-icon">✦</div><div><div class="tag">COUNTER 02 • YA KHALEEL AWN</div><h3>யா கலீல் அவ்ன் மௌலானா ஸலவாத்</h3></div></div>
+   <div class="arabic" lang="ar">يَا خَلِيلَ عَوْن مَوْلَانَا</div>
+   <p class="desc">யா கலீல் அவ்ன் மௌலானா அவர்களின் பெயரில் அமைந்துள்ள பொது ஸலவாத்து இலக்கில் பங்கேற்கவும்.</p>
+   <div class="target"><strong>700,000</strong><span>பொது இலக்கு • PUBLIC TARGET</span></div>
+   <div class="features"><span>🔢 +1 / +10 / +50 / +100</span><span>✍️ விருப்ப எண்ணிக்கை</span><span>📊 Daily Report</span><span>🟢 Online Visitors</span><span>📍 Visitor Locations</span><span>🏆 Daily Top Users</span></div>
+   <a class="open" href="/ya-khaleel-awn-salawath/">Counter திறக்கவும் <span>↗</span></a>
+  </article>
+ </section>
+ <section class="info"><h2>எப்படி பங்கேற்பது?</h2><p>1. உங்களுக்கு விருப்பமான Counter-ஐத் திறக்கவும். 2. பெரிய TAP பொத்தானை அழுத்தி எண்ணிக்கையைச் சேர்க்கவும். 3. தேவையானால் +10, +50, +100 அல்லது Custom Count வசதியைப் பயன்படுத்தவும். 4. உங்கள் தனிப்பட்ட எண்ணிக்கையையும் மொத்த இலக்கின் முன்னேற்றத்தையும் பாருங்கள்.</p><span class="note">குறிப்பு: இரண்டு Counter-களின் மொத்த எண்ணிக்கைகளும் தனித்தனியாகப் பராமரிக்கப்படுகின்றன. இந்தப் பக்கம் அவற்றை ஒன்றாகக் கலக்காது.</span></section>
+</main>
+<footer><a href="/">Yaseenis.com முகப்பு</a> · ஸலவாத்து மையம்</footer>
+</body></html>
