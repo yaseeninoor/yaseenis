@@ -233,6 +233,10 @@
         .site-nav{position:sticky;top:0;z-index:1200;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px clamp(14px,4vw,64px);background:rgba(255,254,250,.96);border-bottom:1px solid rgba(199,154,59,.32);backdrop-filter:blur(18px)}
         .site-nav .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:21px;line-height:1.15}
         .brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#0c7254,#052f25);color:#f3d98b;font-size:27px;box-shadow:0 5px 15px #064e3b24}
+        /* WhatsApp-green 3D Yaseenis emblem */
+        .brand-mark{position:relative;background:radial-gradient(circle at 28% 18%,#8affbb 0,#25d366 20%,#128c7e 56%,#064b43 100%);border:1px solid #b8f7d0;color:#fff;text-shadow:0 2px 2px #004d3c;box-shadow:inset 0 3px 6px #ffffffa6,inset 0 -6px 9px #003c3299,0 4px 0 #03483f,0 9px 15px #002f2844;transform:perspective(350px) rotateY(-9deg) rotateX(7deg)}
+        .brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff65;border-radius:10px;pointer-events:none}
+
         .brand-word{display:flex;flex-direction:column}.brand-word>span{display:inline;color:var(--gold)}.brand-word small{font-size:10px;font-weight:600;color:#6b7c72;letter-spacing:.1px;margin-top:3px}
         .site-nav .nav-links{gap:clamp(8px,1.6vw,22px);align-items:center}
         .nav-dropdown{position:relative}.nav-dropdown summary{list-style:none;cursor:pointer;padding:10px 12px;border:1px solid #e7e0cd;border-radius:12px;color:#163d2e;font-weight:700;white-space:nowrap}.nav-dropdown summary::-webkit-details-marker{display:none}.nav-dropdown[open] summary{background:#edf5ee;border-color:#c79a3b}.nav-dropdown summary span{color:#a57c24;margin-left:4px}
@@ -350,6 +354,7 @@
                     <div class="dropdown-group">
                         <strong>✨ மேலும்</strong>
                         <a href="https://ask.yaseenis.com/">Yaseenis AI உதவியாளர் ↗</a>
+                        <a href="/whatsapp/">🟢 ஸலவாத்து மையம் — இரண்டு Live Counter-கள்</a>
                         <a href="privacy-policy.html">தனியுரிமைக் கொள்கை</a>
                         <a href="upload/index.html">பதிவேற்றப் பகுதி</a>
                     </div>
@@ -376,6 +381,7 @@
         <a class="quick-link" href="hadith/hadith.html"><span>📜</span> ஹதீஸ் தொகுப்பு</a>
         <a class="quick-link" href="audio/list.html"><span>🎧</span> ஆடியோ பயான்கள்</a>
         <a class="quick-link" href="pdfs/index.html"><span>📚</span> PDF நூலகம்</a>
+        <a class="quick-link" href="/whatsapp/"><span>🟢</span> ஸலவாத்து மையம்</a>
     </section>
 
     <section class="quran-feature" aria-labelledby="quran-feature-title">
