@@ -652,6 +652,30 @@
           chat-bubble-snippet{transform:none}
           .bottom-nav{right:84px}
         }
+
+        /* Best Articles (homepage) */
+        .best-articles{perspective:1300px}
+        .article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+        .article-card{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;
+          color:var(--ys-ink);background:linear-gradient(150deg,var(--ys-surface) 0%,var(--ys-surface) 58%,var(--ys-surface-2) 100%);
+          border:1px solid var(--ys-border);border-radius:24px;padding:24px;min-height:48px;
+          box-shadow:0 7px 0 var(--ys-depth),0 16px 32px var(--ys-shadow);transform-style:preserve-3d;
+          transition:transform .25s,box-shadow .25s,border-color .25s}
+        .article-card:hover{border-color:var(--gold);transform:translateY(-5px);
+          box-shadow:0 11px 0 var(--ys-depth),0 28px 44px var(--ys-shadow)}
+        .article-card:active{transform:translateY(3px) scale(.995)}
+        .article-badge{align-self:flex-start;padding:5px 13px;border-radius:999px;font-size:.82rem;font-weight:800;
+          background:linear-gradient(150deg,#f7e7b8,#e3bc5e);color:#173629;border:1px solid #fff3c4;
+          box-shadow:0 3px 0 #8a641c;transform:translateZ(24px)}
+        .article-card h3{color:var(--primary);font-size:1.22rem;line-height:1.55;transform:translateZ(18px)}
+        .article-card p{color:var(--ys-muted);font-size:1rem;line-height:1.85;flex:1;transform:translateZ(12px)}
+        .article-read{font-weight:800;color:var(--primary);font-size:1rem;transform:translateZ(16px)}
+        .all-articles-link{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:13px 26px;
+          border-radius:999px;text-decoration:none;font-weight:800;font-size:1.02rem;color:#fffdf6;
+          background:linear-gradient(150deg,#0d7a5a,#064e3b);border:1px solid #d9bc72;
+          box-shadow:0 6px 0 #033126,0 14px 26px var(--ys-shadow)}
+        .all-articles-link:active{transform:translateY(3px);box-shadow:0 2px 0 #033126}
+        @media(max-width:760px){.article-grid{grid-template-columns:1fr;gap:16px}.article-card{padding:20px}}
 </style>
 <script>
       /* Apply saved theme + font size before first paint (no flash). */
@@ -774,6 +798,22 @@
     </section>
 
     <main id="main-content" class="container">
+
+
+        <!-- BEST ARTICLES -->
+        <section class="best-articles" aria-labelledby="best-articles-title">
+            <div class="section-heading" id="best-articles-title">⭐ சிறந்த கட்டுரைகள்</div>
+            <p class="section-intro">அன்றாட வாழ்விற்கு பயனுள்ள, தேர்ந்தெடுக்கப்பட்ட தமிழ் இஸ்லாமிய கட்டுரைகள் — தொட்டு முழுமையாகப் படியுங்கள்.</p>
+            <div class="article-grid">
+            <a class="article-card" href="article/quran-connection-daily-life.html"><span class="article-badge">📖 குர்ஆன்</span><h3>குர்ஆனுடன் தினசரி தொடர்பை வளர்ப்போம்</h3><p>தொடர்ச்சியான ஓதுதல், பொருள் அறிதல், சிந்தித்தல், வாழ்க்கையில் நல்ல மாற்றத்தை உருவாக்குதல் பற்றிய நடைமுறை வழிகாட்டி.</p><span class="article-read">முழு கட்டுரையைப் படிக்க ↗</span></a>
+            <a class="article-card" href="article/peace-and-prophetic-character.html"><span class="article-badge">🕊️ நபிவழி</span><h3>அமைதியைப் பாதுகாப்போம்: நபிவழியில் மென்மையும் பொறுமையும்</h3><p>கோபத்தை அடக்குதல், பிறரைத் துன்புறுத்தாமல் இருத்தல், கருத்து வேறுபாடுகளிலும் பண்பைக் காத்தல் பற்றிய சிந்தனை.</p><span class="article-read">முழு கட்டுரையைப் படிக்க ↗</span></a>
+            <a class="article-card" href="article/halal-earnings-and-dua.html"><span class="article-badge">🌿 வாழ்வாதாரம்</span><h3>ஹலாலான வாழ்வாதாரமும் துஆவும்</h3><p>வாழ்வாதாரத்தில் நேர்மை, சந்தேகமானவற்றில் எச்சரிக்கை, துஆவுடன் முயற்சியையும் இணைத்தல் பற்றிய வாசிப்பு.</p><span class="article-read">முழு கட்டுரையைப் படிக்க ↗</span></a>
+            <a class="article-card" href="article/family-relationships-guide.html"><span class="article-badge">🏡 குடும்பம்</span><h3>குடும்ப உறவுகளைப் பேணுதல்</h3><p>குடும்பத்தில் அன்பு, உரையாடல், பொறுப்பு, பிள்ளை வளர்ப்பு பற்றிய இஸ்லாமிய சிந்தனைக் கட்டுரை.</p><span class="article-read">முழு கட்டுரையைப் படிக்க ↗</span></a>
+            <a class="article-card" href="article/compassion-for-people-in-hardship.html"><span class="article-badge">🤲 இரக்கம்</span><h3>துன்பத்தில் இருப்போருக்கு இரக்கம் காட்டுவோம்</h3><p>பாதிக்கப்பட்ட மக்களுக்கான பிரார்த்தனை, நம்பகமான உதவி, மனித மரியாதை ஆகியவற்றை மையமாகக் கொண்ட கட்டுரை.</p><span class="article-read">முழு கட்டுரையைப் படிக்க ↗</span></a>
+            <a class="article-card" href="article/pirai-rule.html"><span class="article-badge">🌙 மார்க்கம்</span><h3>பிறை பார்ப்பது — மார்க்க சட்டங்கள்</h3><p>பிறை பார்த்து நோன்பு வைப்பது, பெருநாள் கொண்டாடுவது மற்றும் அதன் மார்க்க சட்டங்கள் பற்றிய தெளிவான விளக்கம்.</p><span class="article-read">முழு கட்டுரையைப் படிக்க ↗</span></a>
+            </div>
+            <a class="all-articles-link" href="article/index.html">📝 எல்லா கட்டுரைகளையும் பார்க்க ↗</a>
+        </section>
 
         <!-- YOUTUBE VIDEO SECTION -->
         <div class="section-heading">
