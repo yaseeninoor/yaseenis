@@ -641,6 +641,17 @@
           .site-nav .nav-search span{display:none}
           .site-nav .logo{font-size:16px}
         }
+
+        /* Hero clarity fix: no decorative shape may wash out hero text */
+        .hero{background:linear-gradient(128deg,#03231a 0%,#064e3b 52%,#041f16 100%)}
+        .hero::before{display:none!important}
+        @media(max-width:760px){
+          .hero-orb{display:none!important}
+          .hero-ring{opacity:.35}
+          body{background:var(--bg-main)}
+          chat-bubble-snippet{transform:none}
+          .bottom-nav{right:84px}
+        }
 </style>
 <script>
       /* Apply saved theme + font size before first paint (no flash). */
