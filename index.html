@@ -623,6 +623,24 @@
           .quick-link{flex-basis:126px;font-size:.92rem}
         }
 
+
+        /* Live-device polish: hero layering, solid bottom nav, no sticky overlap */
+        .hero{overflow:hidden}
+        .hero-3d-scene{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+        .hero>*:not(.hero-3d-scene){position:relative;z-index:2}
+        .hijri-chip{background:rgba(4,40,28,.78);color:#f7e7b8}
+        .hero-orb{opacity:.6}
+        @media(max-width:760px){
+          .hero-orb.orb-one{width:92px;height:92px;right:4%;top:6%;opacity:.5}
+          .hero-orb.orb-two{display:none}
+          .hero-ring{width:140px;height:140px;right:-30px;top:4%;opacity:.45}
+          .quick-links{position:static}
+          .bottom-nav{background:var(--ys-surface)}
+          chat-bubble-snippet{transform:translateY(-96px)}
+          .site-nav .nav-quran{flex:0 0 auto;white-space:nowrap;font-size:.95rem;padding:10px 14px}
+          .site-nav .nav-search span{display:none}
+          .site-nav .logo{font-size:16px}
+        }
 </style>
 <script>
       /* Apply saved theme + font size before first paint (no flash). */
