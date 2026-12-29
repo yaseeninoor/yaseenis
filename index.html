@@ -319,7 +319,323 @@
           .quick-link,.card,.video-card,.nav-dropdown summary,.dropdown-group a { transition:none!important; }
         }
 
+
+        /* ============================================================
+           EASY 3D REDESIGN — emerald, gold & warm ivory (+ dark mode)
+           Final organised layer. CSS 3D only: no libraries, no WebGL.
+           ============================================================ */
+        :root{
+          --primary:#064e3b; --primary-light:#0f9f75; --gold:#b8862e; --gold-light:#f3d98b;
+          --dark:#12291f; --text-gray:#4d6055; --bg-main:#f7f4ea; --white:#fffdf6;
+          --ys-surface:#fffdf6; --ys-surface-2:#f1f5ec; --ys-border:#e3ddc8;
+          --ys-ink:#12291f; --ys-muted:#4d6055; --ys-nav:rgba(255,253,246,.88);
+          --ys-shadow:rgba(10,45,33,.14); --ys-depth:#d9d2b8;
+          --ys-font-scale:1;
+        }
+        html{font-size:calc(16px * var(--ys-font-scale,1));scroll-padding-top:150px}
+        html,body{overflow-x:clip}
+        body{
+          font-size:1.0625rem;color:var(--ys-ink);
+          background:
+            radial-gradient(ellipse at 6% 0%,rgba(184,134,46,.13),transparent 34%),
+            radial-gradient(ellipse at 96% 12%,rgba(15,159,117,.10),transparent 36%),
+            repeating-conic-gradient(from 45deg,rgba(6,78,59,.022) 0deg 90deg,transparent 90deg 180deg),
+            var(--bg-main);
+          background-size:auto,auto,56px 56px,auto;
+        }
+        ::selection{background:#f3d98b;color:#12291f}
+
+        /* --- Glass navigation --- */
+        nav,.site-nav{background:var(--ys-nav);border-bottom:1px solid var(--ys-border);
+          box-shadow:0 10px 30px var(--ys-shadow);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+        .logo,.site-nav .logo{color:var(--primary)}
+        .logo::before,.brand-mark{background:radial-gradient(circle at 30% 20%,#2fae84,#075c45 58%,#04382a);
+          color:#f3d98b;border:1px solid #d9bc72;box-shadow:inset 0 2px 4px #ffffff55,inset 0 -5px 8px #00000055,0 4px 0 #033126,0 10px 18px var(--ys-shadow)}
+        .brand-word>span{color:var(--gold)}
+        .brand-word small{color:var(--ys-muted)}
+        .nav-links a{color:var(--ys-ink);font-size:1rem;min-height:48px;display:inline-flex;align-items:center}
+        .nav-links a:hover{color:var(--primary-light)}
+        .nav-dropdown summary{background:linear-gradient(145deg,var(--ys-surface),var(--ys-surface-2));
+          border-color:var(--ys-border);color:var(--primary);font-size:1rem;min-height:48px;
+          display:inline-flex;align-items:center;box-shadow:0 4px 0 var(--ys-depth),0 8px 18px var(--ys-shadow);
+          transition:transform .18s,box-shadow .18s}
+        .nav-dropdown summary:hover{transform:translateY(-2px)}
+        .nav-dropdown summary:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ys-depth)}
+        .nav-dropdown[open] summary{background:linear-gradient(145deg,#e9f3e4,#dcead2);border-color:var(--gold)}
+        .dropdown-panel{background:linear-gradient(150deg,var(--ys-surface),var(--ys-surface-2));
+          border-color:var(--ys-border);box-shadow:0 10px 0 rgba(10,45,33,.06),0 32px 64px rgba(10,45,33,.28)}
+        .dropdown-group strong{color:#8a641c;border-color:var(--ys-border);font-size:.95rem}
+        .dropdown-group a{color:var(--ys-ink);font-size:.98rem;min-height:48px;display:flex;align-items:center}
+        .dropdown-group a:hover{background:#e9f3e4;color:var(--primary);box-shadow:inset 3px 0 var(--gold)}
+        .site-nav .nav-search{min-height:48px;border:1px solid var(--ys-border);border-radius:14px;
+          background:linear-gradient(145deg,var(--ys-surface),var(--ys-surface-2));box-shadow:0 4px 0 var(--ys-depth)}
+        .site-nav .nav-quran{min-height:48px;background:linear-gradient(145deg,#0d7a5a,#064e3b 68%,#04382a);
+          color:#fffdf6;border:1px solid #d9bc72;box-shadow:0 5px 0 #033126,0 12px 22px var(--ys-shadow)}
+        .site-nav .nav-quran:hover{color:#f3d98b}
+        .site-nav .nav-quran:active{transform:translateY(3px);box-shadow:0 2px 0 #033126}
+
+        /* --- Hero: layered 3D scene, arches, parallax --- */
+        .hero{margin-top:0;background:
+            radial-gradient(circle at 14% 18%,rgba(243,217,139,.26),transparent 28%),
+            radial-gradient(circle at 86% 72%,rgba(47,174,132,.30),transparent 30%),
+            linear-gradient(128deg,#03231a 0%,#064e3b 48%,#0a3a2c 78%,#041f16 100%);
+          box-shadow:0 16px 0 rgba(6,78,59,.08),0 30px 58px rgba(4,40,28,.32);
+          border-radius:0 0 38px 38px}
+        .hero::after{border-color:rgba(243,217,139,.38);border-radius:26px 26px 26px 26px}
+        .hero-orb.orb-one{background:radial-gradient(circle at 32% 26%,#fff8dc 0%,#f3d98b 10%,#c79a3b 30%,#0d7a5a 58%,#04382a 78%);
+          transform:translate3d(calc(var(--px,0)*16px),calc(var(--py,0)*12px),0)}
+        .hero-orb.orb-two{background:radial-gradient(circle at 30% 24%,#fff3c4,#d9b765 30%,#12805f 68%,#053d2d);
+          transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-9px),0)}
+        .hero-ring{border-color:rgba(243,217,139,.45);transform:rotateX(67deg) rotateZ(-24deg) translate3d(calc(var(--px,0)*8px),0,0)}
+        .hero-ring::before,.hero-ring::after{border-color:rgba(243,217,139,.28)}
+        .hero .hero-kicker{color:#f3d98b}
+        .hero h1{color:#fffdf6;text-shadow:0 3px 0 rgba(0,0,0,.18),0 14px 34px rgba(0,0,0,.35)}
+        .hero p{color:#e9f3e8;font-size:clamp(1rem,2vw,1.1875rem)}
+        .hijri-chip{display:inline-flex;align-items:center;gap:8px;margin:0 auto 16px;padding:9px 18px;min-height:44px;
+          border-radius:999px;background:rgba(255,253,246,.12);border:1px solid rgba(243,217,139,.55);
+          color:#f7e7b8;font-weight:700;font-size:1rem;backdrop-filter:blur(8px);
+          box-shadow:inset 0 1px 0 #ffffff44,0 8px 20px rgba(0,0,0,.22);transform:translateZ(34px)}
+        .hero-action{min-height:54px;font-size:1.05rem;padding:14px 24px}
+        .hero-action.primary{background:linear-gradient(150deg,#f7e7b8,#e3bc5e 55%,#c79a3b);color:#173629;
+          border:1px solid #fff3c4;box-shadow:0 7px 0 #8a641c,0 16px 30px rgba(0,0,0,.30)}
+        .hero-action.secondary{border:1px solid rgba(255,253,246,.65);color:#fffdf6;
+          background:linear-gradient(150deg,rgba(255,253,246,.18),rgba(255,253,246,.06));
+          box-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 26px rgba(0,0,0,.25)}
+        .hero-action:active{transform:translateY(4px)}
+
+        /* --- Easy toolbar: theme, font size, share --- */
+        .easy-toolbar{position:relative;z-index:5;max-width:1120px;width:calc(100% - 28px);
+          margin:-30px auto 6px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:center;
+          background:var(--ys-nav);border:1px solid var(--ys-border);border-radius:22px;
+          box-shadow:0 8px 0 rgba(10,45,33,.05),0 22px 44px var(--ys-shadow);
+          backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        .tool-btn,.font-tools button{font-family:inherit;cursor:pointer;min-height:50px;border-radius:15px;
+          border:1px solid var(--ys-border);background:linear-gradient(150deg,var(--ys-surface),var(--ys-surface-2));
+          color:var(--ys-ink);font-weight:800;font-size:1rem;padding:10px 16px;text-decoration:none;
+          display:inline-flex;align-items:center;justify-content:center;gap:8px;
+          box-shadow:0 4px 0 var(--ys-depth),0 10px 18px var(--ys-shadow);transition:transform .15s,box-shadow .15s}
+        .tool-btn:hover,.font-tools button:hover{transform:translateY(-2px)}
+        .tool-btn:active,.font-tools button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ys-depth)}
+        .font-tools{display:inline-flex;align-items:stretch;gap:7px}
+        .font-tools-label{display:inline-flex;align-items:center;padding:0 4px 0 8px;font-weight:800;color:var(--ys-muted)}
+        .font-tools button{min-width:52px;padding:10px 12px}
+        .share-btn{background:linear-gradient(150deg,#2fae5f,#128c4a);color:#fff;border-color:#0d7a3e;box-shadow:0 4px 0 #0a5c2e,0 10px 18px var(--ys-shadow)}
+
+        /* --- Sticky quick links (the easy front door) --- */
+        .quick-links{position:sticky;top:72px;z-index:900;max-width:1120px;
+          grid-template-columns:repeat(5,minmax(0,1fr));perspective:1200px;
+          padding:10px;border-radius:22px;background:color-mix(in srgb,var(--ys-nav) 92%,transparent);
+          border:1px solid var(--ys-border);box-shadow:0 14px 34px var(--ys-shadow);
+          backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        .quick-link{position:relative;overflow:hidden;min-height:64px;font-size:1.05rem;color:var(--ys-ink);
+          background:linear-gradient(150deg,var(--ys-surface) 0%,var(--ys-surface) 55%,var(--ys-surface-2) 100%);
+          border-color:var(--ys-border);border-radius:18px;
+          box-shadow:0 6px 0 var(--ys-depth),0 14px 26px var(--ys-shadow);transform-style:preserve-3d}
+        .quick-link span{display:grid;place-items:center;width:46px;height:52px;flex:0 0 auto;font-size:24px;
+          border-radius:999px 999px 14px 14px;background:linear-gradient(160deg,#fdf3d3,#e9f3e4);
+          border:1px solid var(--ys-border);box-shadow:inset 0 2px 0 #fff,0 6px 12px var(--ys-shadow);transform:translateZ(22px)}
+        .quick-link:hover{border-color:var(--gold);box-shadow:0 9px 0 var(--ys-depth),0 22px 34px var(--ys-shadow)}
+        .quick-link:active{transform:translateY(3px) scale(.99)}
+
+        /* --- Cards with real 3D tilt + glare --- */
+        .category-grid,.video-grid{perspective:1300px}
+        .card{color:var(--ys-ink);background:linear-gradient(150deg,var(--ys-surface) 0%,var(--ys-surface) 58%,var(--ys-surface-2) 100%);
+          border-color:var(--ys-border);border-radius:24px;min-height:48px;
+          box-shadow:0 7px 0 var(--ys-depth),0 16px 32px var(--ys-shadow);transform-style:preserve-3d}
+        .card::before{background:linear-gradient(90deg,#0d7a5a,#c79a3b,#f3d98b)}
+        .card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,243,196,.55),transparent 46%);
+          transform:none;transition:opacity .25s;opacity:0}
+        .card:hover::after{transform:none;opacity:1}
+        .card:hover{border-color:var(--gold);box-shadow:0 11px 0 var(--ys-depth),0 28px 44px var(--ys-shadow)}
+        .card:active{transform:translateY(3px) scale(.995)}
+        .card-icon{width:62px;height:72px;border-radius:999px 999px 18px 18px;font-size:31px;
+          background:linear-gradient(165deg,#fdf3d3,#e3efe0);border:1px solid var(--ys-border);
+          box-shadow:inset 0 2px 0 #fff,inset 0 -6px 10px rgba(6,78,59,.10),0 8px 0 var(--ys-depth),0 16px 24px var(--ys-shadow);
+          transform:translateZ(30px)}
+        .card h3{color:var(--primary);font-size:1.28rem;transform:translateZ(18px)}
+        .card p{color:var(--ys-muted);font-size:1.02rem;line-height:1.85;transform:translateZ(12px)}
+        .admin-card{background:linear-gradient(150deg,#0a3a2c,#052e22 75%);border-color:#c79a3b;
+          box-shadow:0 7px 0 #03231a,0 18px 36px var(--ys-shadow)}
+        .admin-card h3{color:#f3d98b}.admin-card p{color:#d7e8dc}
+        .admin-card .card-icon{background:linear-gradient(165deg,#12805f,#064e3b)}
+
+        .section-heading{color:var(--primary);font-size:clamp(1.4rem,3vw,1.75rem)}
+        .section-heading::after{background:linear-gradient(90deg,var(--gold),transparent)}
+        .section-intro{color:var(--ys-muted);font-size:1.05rem}
+
+        /* --- Quran feature, poster, video, AI search: 3D frames --- */
+        .quran-feature-card{background:radial-gradient(circle at 88% 14%,rgba(199,154,59,.20),transparent 30%),
+            linear-gradient(125deg,var(--ys-surface),var(--ys-surface-2));
+          border-color:#d6c18a;border-radius:28px;box-shadow:0 9px 0 var(--ys-depth),0 26px 48px var(--ys-shadow);
+          transform-style:preserve-3d;will-change:transform}
+        .quran-feature h2{color:var(--primary);font-size:clamp(1.55rem,3vw,2.2rem)}
+        .quran-feature p{color:var(--ys-muted);font-size:1.05rem;line-height:1.9}
+        .quran-feature-ayah{color:#0b6046;text-shadow:0 2px 0 rgba(199,154,59,.25)}
+        .quran-feature-actions a{min-height:52px;font-size:1.02rem;border-radius:15px}
+        .quran-feature-actions .read{background:linear-gradient(150deg,#0d7a5a,#064e3b);color:#fffdf6;
+          box-shadow:0 5px 0 #033126,0 12px 22px var(--ys-shadow)}
+        .quran-feature-actions .browse{background:linear-gradient(150deg,var(--ys-surface),var(--ys-surface-2));
+          border-color:#d7c79e;color:var(--primary);box-shadow:0 4px 0 var(--ys-depth)}
+        .poster-section{perspective:1200px}
+        .poster-link{border:3px solid #e7dfc9;border-radius:26px;transform-style:preserve-3d;will-change:transform;
+          box-shadow:0 10px 0 var(--ys-depth),0 30px 54px var(--ys-shadow)}
+        .poster-counter-link{min-height:52px;display:inline-flex;align-items:center;padding:13px 24px;font-size:1.05rem;
+          background:linear-gradient(150deg,#0d7a5a,#064e3b);color:#fffdf6;border-radius:999px;
+          box-shadow:0 6px 0 #033126,0 14px 26px var(--ys-shadow)}
+        .poster-counter-link:active{transform:translateY(3px);box-shadow:0 2px 0 #033126}
+        .video-card{background:var(--ys-surface);border-color:var(--ys-border);border-radius:26px;
+          box-shadow:0 8px 0 var(--ys-depth),0 22px 40px var(--ys-shadow)}
+        .video-card:hover{box-shadow:0 12px 0 var(--ys-depth),0 32px 50px var(--ys-shadow)}
+        .video-title{color:var(--ys-ink);font-size:1.12rem}
+        .yt-app-btn{min-height:52px;font-size:1rem;border-radius:999px;box-shadow:0 4px 0 #f0c9c9}
+        .ai-search-section{max-width:1120px;border-color:var(--ys-border);border-radius:28px;
+          background:linear-gradient(150deg,var(--ys-surface),var(--ys-surface-2));
+          box-shadow:0 8px 0 var(--ys-depth),0 24px 44px var(--ys-shadow)}
+        .ai-search-section h2{color:var(--primary);font-size:clamp(1.4rem,3vw,1.85rem)}
+        .ai-search-section p{color:var(--ys-muted);font-size:1.05rem}
+        search-bar-snippet{--search-snippet-primary-color:#064e3b;--search-snippet-border-radius:999px;max-width:100%}
+        .trust-note{background:linear-gradient(100deg,#eef4e6,var(--ys-surface));border-left:4px solid var(--gold);
+          color:var(--ys-muted);font-size:1rem;border-radius:0 16px 16px 0}
+
+        /* --- Footer & visitor stats --- */
+        footer{background:linear-gradient(140deg,#03231a,#064e3b 58%,#042a1f);color:#e2efe4}
+        .visitor-stats{background:linear-gradient(150deg,var(--ys-surface),var(--ys-surface-2));
+          border-color:var(--ys-border);color:var(--ys-ink);box-shadow:0 8px 0 rgba(0,0,0,.28),0 22px 40px rgba(0,0,0,.30)}
+        .visitor-stats h3,.visitor-total,.visitor-location strong{color:var(--primary)}
+        .visitor-label,.visitor-note{color:var(--ys-muted)}
+        .visitor-location{background:var(--ys-surface);border-color:var(--ys-border);color:var(--ys-ink);
+          box-shadow:0 3px 0 var(--ys-depth);font-size:.95rem}
+
+        /* --- Back to top + mobile bottom nav --- */
+        .back-to-top{position:fixed;right:16px;bottom:22px;z-index:1170;width:56px;height:56px;border-radius:18px;
+          border:1px solid #d9bc72;cursor:pointer;font-family:inherit;font-weight:800;font-size:20px;line-height:1;
+          background:linear-gradient(150deg,#0d7a5a,#064e3b);color:#f3d98b;
+          box-shadow:0 5px 0 #033126,0 16px 30px rgba(4,40,28,.35);
+          opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s}
+        .back-to-top small{display:block;font-size:10px;margin-top:2px}
+        .back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+        .back-to-top:active{transform:translateY(3px)}
+        .bottom-nav{display:none}
+        a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+        /* ================= DARK MODE ================= */
+        html[data-theme="dark"]{color-scheme:dark;
+          --primary:#7fd8b4;--primary-light:#a7e8c9;--gold:#e3bc5e;--gold-light:#f7e7b8;
+          --dark:#eaf4ec;--text-gray:#b9cdc0;--bg-main:#071a12;--white:#0e2c20;
+          --ys-surface:#0e2c20;--ys-surface-2:#12382a;--ys-border:#27503d;
+          --ys-ink:#eaf4ec;--ys-muted:#b9cdc0;--ys-nav:rgba(8,30,21,.88);
+          --ys-shadow:rgba(0,0,0,.45);--ys-depth:#04150e}
+        html[data-theme="dark"] body{background:
+            radial-gradient(ellipse at 6% 0%,rgba(227,188,94,.10),transparent 34%),
+            radial-gradient(ellipse at 96% 12%,rgba(47,174,132,.12),transparent 36%),
+            repeating-conic-gradient(from 45deg,rgba(243,217,139,.025) 0deg 90deg,transparent 90deg 180deg),
+            var(--bg-main);background-size:auto,auto,56px 56px,auto}
+        html[data-theme="dark"] .logo,html[data-theme="dark"] .site-nav .logo{color:#a7e8c9}
+        html[data-theme="dark"] .nav-dropdown[open] summary{background:linear-gradient(145deg,#16402f,#0e2c20)}
+        html[data-theme="dark"] .dropdown-group strong{color:#f3d98b}
+        html[data-theme="dark"] .dropdown-group a:hover{background:#16402f;color:#a7e8c9}
+        html[data-theme="dark"] .site-nav .nav-quran{color:#fffdf6}
+        html[data-theme="dark"] .quick-link span{background:linear-gradient(160deg,#1a4a36,#0e2c20)}
+        html[data-theme="dark"] .card-icon{background:linear-gradient(165deg,#1a4a36,#0e2c20)}
+        html[data-theme="dark"] .card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(243,217,139,.20),transparent 46%)}
+        html[data-theme="dark"] .quran-feature-card{border-color:#8a6b2a}
+        html[data-theme="dark"] .quran-feature-ayah{color:#a7e8c9}
+        html[data-theme="dark"] .quran-feature-actions .browse{color:#a7e8c9;border-color:#8a6b2a}
+        html[data-theme="dark"] .poster-link{border-color:#8a6b2a}
+        html[data-theme="dark"] search-bar-snippet{--search-snippet-primary-color:#0f9f75}
+        html[data-theme="dark"] .trust-note{background:linear-gradient(100deg,#12382a,#0e2c20)}
+        html[data-theme="dark"] footer{background:linear-gradient(140deg,#020f0a,#052e22 58%,#020f0a)}
+        html[data-theme="dark"] .section-heading{text-shadow:none}
+
+        /* ================= MOBILE: easy thumb navigation ================= */
+        @media(max-width:900px){
+          .quick-links{grid-template-columns:repeat(5,minmax(0,1fr))}
+          .quick-link{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 6px;font-size:.95rem}
+        }
+        @media(max-width:760px){
+          html{scroll-padding-top:132px}
+          body{padding-bottom:92px}
+          .hero{min-height:0;padding:64px 6% 84px}
+          .easy-toolbar{margin-top:-34px;padding:8px;gap:8px}
+          .tool-btn{flex:1 1 auto;padding:10px 12px}
+          .font-tools{flex:1 1 auto;justify-content:center}
+          .quick-links{top:60px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+            -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px}
+          .quick-links::-webkit-scrollbar{display:none}
+          .quick-link{flex:0 0 118px;scroll-snap-align:start;min-height:78px}
+          .dropdown-panel{top:64px;max-height:calc(100dvh - 160px)}
+          .dropdown-group a{min-height:48px}
+          .bottom-nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:1180;
+            display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px;
+            background:var(--ys-nav);border:1px solid var(--ys-border);border-radius:22px;
+            box-shadow:0 8px 0 rgba(10,45,33,.06),0 24px 48px rgba(4,40,28,.35);
+            backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+          .bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+            min-height:58px;border-radius:16px;text-decoration:none;color:var(--ys-ink);
+            font-size:.92rem;font-weight:800;line-height:1.25}
+          .bottom-nav a span{font-size:22px;line-height:1.1}
+          .bottom-nav a:active{background:#e9f3e4;transform:scale(.96)}
+          html[data-theme="dark"] .bottom-nav a:active{background:#16402f}
+          .back-to-top{bottom:calc(104px + env(safe-area-inset-bottom));right:12px}
+          chat-bubble-snippet{margin-bottom:92px}
+          .card::after{display:block}
+        }
+        @media(max-width:420px){
+          .nav-links a,.nav-dropdown summary{font-size:.92rem}
+          .tool-label{font-size:.95rem}
+          .font-tools-label{display:none}
+          .hero-action{width:100%}
+          .bottom-nav a{font-size:.85rem}
+        }
+        @media(prefers-reduced-motion:reduce){
+          .hero-orb,.hero-ring{animation:none!important;transform:none!important}
+          .quick-link,.card,.quran-feature-card,.poster-link,.tool-btn,.back-to-top{transition:none!important}
+          .reveal-on-scroll{opacity:1!important;transform:none!important}
+        }
+
+
+        /* Mobile nav fixes: single brand mark, compact two-row nav, bottom bar anchored */
+        .site-nav .logo::before{display:none}
+        .quick-links{top:92px}
+        @media(max-width:760px){
+          .site-nav{flex-wrap:wrap;padding:8px 12px;gap:7px}
+          .site-nav .nav-links{display:contents}
+          .site-nav .logo{order:1;margin-right:auto;min-height:48px}
+          .site-nav .nav-search{order:2}
+          .site-nav .nav-quran{order:3}
+          .site-nav .nav-links>a[href*="voice"]{order:4;flex:1 1 0;justify-content:center;
+            border:1px solid var(--ys-border);border-radius:14px;background:linear-gradient(145deg,var(--ys-surface),var(--ys-surface-2));
+            box-shadow:0 4px 0 var(--ys-depth);padding:8px 6px;white-space:nowrap}
+          .nav-dropdown{order:5;flex:1 1 0}
+          .nav-dropdown summary{width:100%;justify-content:center}
+          .dropdown-panel{top:122px;max-height:calc(100dvh - 230px)}
+          .quick-links{top:120px}
+          .bottom-nav{top:auto}
+        }
+
+
+        /* Final mobile polish */
+        .site-nav .nav-search{min-width:48px;justify-content:center}
+        @media(max-width:760px){
+          .hero{padding:46px 6% 72px}
+          .hero h1{font-size:clamp(1.9rem,9vw,2.4rem)}
+          .hero-action{font-size:1rem;padding:13px 18px}
+          .quick-link{flex-basis:126px;font-size:.92rem}
+        }
+
 </style>
+<script>
+      /* Apply saved theme + font size before first paint (no flash). */
+      try {
+        var ysTheme = localStorage.getItem("yaseenis-theme");
+        if (ysTheme !== "dark" && ysTheme !== "light") {
+          ysTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = ysTheme;
+        var ysFont = parseFloat(localStorage.getItem("yaseenis-font-scale"));
+        if (ysFont >= 0.9 && ysFont <= 1.3) document.documentElement.style.setProperty("--ys-font-scale", ysFont);
+      } catch (e) { document.documentElement.dataset.theme = "light"; }
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">உள்ளடக்கத்திற்குச் செல்லுங்கள்</a>
@@ -369,6 +685,7 @@
     <header class="hero">
         <div class="hero-3d-scene" aria-hidden="true"><span class="hero-orb orb-one"></span><span class="hero-orb orb-two"></span><span class="hero-ring"></span></div>
         <div class="hero-kicker">YASEENIS ISLAMIC KNOWLEDGE</div>
+        <div class="hijri-chip" aria-label="இன்றைய ஹிஜ்ரி தேதி"><span aria-hidden="true">🌙</span><span id="hijriDate">ஹிஜ்ரி தேதி…</span></div>
         <h1>அஸ்ஸலாமு அலைக்கும்</h1>
         <p>யாசீனிஸ் இஸ்லாமிய அறிவுக் களஞ்சியத்திற்கு அன்புடன் வரவேற்கிறோம். திருக்குர்ஆன், ஹதீஸ்கள், பயான்கள், நூல்கள் மற்றும் பயனுள்ள இஸ்லாமிய வளங்களை ஒரே இடத்தில் தேடி அறிந்துகொள்ளுங்கள்.</p>
         <div class="hero-actions">
@@ -376,6 +693,16 @@
             <a class="hero-action secondary" href="#islamic-library">✦ அறிவுக் களஞ்சியத்தைப் பார்க்க</a>
         </div>
     </header>
+    <div class="easy-toolbar" role="group" aria-label="எளிதாகப் பயன்படுத்தும் வசதிகள்">
+        <button id="themeToggle" class="tool-btn" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span><span class="tool-label" id="themeLabel">இரவு நிலை</span></button>
+        <div class="font-tools" role="group" aria-label="எழுத்து அளவு">
+            <span class="font-tools-label" aria-hidden="true">எழுத்து</span>
+            <button id="fontDecrease" type="button" aria-label="எழுத்தைச் சிறிதாக்கு">A−</button>
+            <button id="fontReset" type="button" aria-label="எழுத்து அளவை மீட்டமை">A</button>
+            <button id="fontIncrease" type="button" aria-label="எழுத்தைப் பெரிதாக்கு">A+</button>
+        </div>
+        <a class="tool-btn share-btn" href="https://wa.me/?text=Yaseenis.com%20%E2%80%94%20%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D%20%E0%AE%87%E0%AE%B8%E0%AF%8D%E0%AE%B2%E0%AE%BE%E0%AE%AE%E0%AE%BF%E0%AE%AF%20%E0%AE%85%E0%AE%B1%E0%AE%BF%E0%AE%B5%E0%AF%81%E0%AE%95%E0%AF%8D%20%E0%AE%95%E0%AE%B3%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D%3A%20https%3A%2F%2Fyaseenis.com" target="_blank" rel="noopener"><span aria-hidden="true">🟢</span><span class="tool-label">WhatsApp-ல் பகிர்</span></a>
+    </div>
     <section class="quick-links" aria-label="விரைவு அணுகல்">
         <a class="quick-link" href="Quran/Index.html"><span>📖</span> திருக்குர்ஆன்</a>
         <a class="quick-link" href="hadith/hadith.html"><span>📜</span> ஹதீஸ் தொகுப்பு</a>
@@ -493,6 +820,15 @@
         <p>&copy; <span id="year"></span> Yaseenis.com. All Rights Reserved. · <a href="/privacy-policy.html" style="color:#f3d98b;text-decoration:underline;">தனியுரிமைக் கொள்கை</a></p>
     </footer>
 
+    <nav class="bottom-nav" aria-label="கைபேசி வழிசெலுத்தல்">
+        <a href="/"><span aria-hidden="true">🏠</span>முகப்பு</a>
+        <a href="Quran/quran.html"><span aria-hidden="true">📖</span>குர்ஆன்</a>
+        <a href="hadith/hadith.html"><span aria-hidden="true">📜</span>ஹதீஸ்</a>
+        <a href="audio/list.html"><span aria-hidden="true">🎧</span>ஆடியோ</a>
+        <a href="search.html"><span aria-hidden="true">🔎</span>தேடல்</a>
+    </nav>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="பக்கத்தின் மேலே செல்லுங்கள்">↑<small>மேலே</small></button>
+
     <!-- JAVASCRIPT FOR YOUTUBE APP & FOOTER YEAR (Firebase Removed) -->
     <script>
         // Set dynamic year
@@ -603,6 +939,123 @@
           targets.forEach((el, index) => {
             el.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
             observer.observe(el);
+          });
+        }
+      })();
+    </script>
+
+    <script>
+      /* Easy 3D enhancements: theme, font size, Hijri date, glare, parallax, back-to-top. */
+      (() => {
+        const root = document.documentElement;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+        /* Dark / light toggle */
+        const themeBtn = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+        const themeLabel = document.getElementById("themeLabel");
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        function applyTheme(theme, save) {
+          root.dataset.theme = theme;
+          const dark = theme === "dark";
+          if (themeBtn) themeBtn.setAttribute("aria-pressed", String(dark));
+          if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
+          if (themeLabel) themeLabel.textContent = dark ? "பகல் நிலை" : "இரவு நிலை";
+          if (themeMeta) themeMeta.setAttribute("content", dark ? "#071a12" : "#064e3b");
+          const bubble = document.querySelector("chat-bubble-snippet");
+          if (bubble) bubble.setAttribute("theme", dark ? "dark" : "light");
+          if (save) { try { localStorage.setItem("yaseenis-theme", theme); } catch (e) {} }
+        }
+        applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+        if (themeBtn) themeBtn.addEventListener("click", () => {
+          applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+        });
+
+        /* Font size A- / A / A+ */
+        let fontScale = parseFloat(getComputedStyle(root).getPropertyValue("--ys-font-scale")) || 1;
+        function applyFont(scale) {
+          fontScale = Math.min(1.24, Math.max(0.92, Math.round(scale * 100) / 100));
+          root.style.setProperty("--ys-font-scale", fontScale);
+          try { localStorage.setItem("yaseenis-font-scale", String(fontScale)); } catch (e) {}
+        }
+        const dec = document.getElementById("fontDecrease");
+        const reset = document.getElementById("fontReset");
+        const inc = document.getElementById("fontIncrease");
+        if (dec) dec.addEventListener("click", () => applyFont(fontScale - 0.08));
+        if (reset) reset.addEventListener("click", () => applyFont(1));
+        if (inc) inc.addEventListener("click", () => applyFont(fontScale + 0.08));
+
+        /* Hijri date chip (Tamil, with graceful fallback) */
+        const hijriEl = document.getElementById("hijriDate");
+        if (hijriEl) {
+          const now = new Date();
+          let text = "";
+          try {
+            text = new Intl.DateTimeFormat("ta-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(now);
+            if (!/AH|ஹிஜ்ரி/.test(text)) text = "";
+          } catch (e) { text = ""; }
+          if (!text) {
+            try { text = new Intl.DateTimeFormat("en-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(now); }
+            catch (e) { text = ""; }
+          }
+          if (!text || !/AH/.test(text)) {
+            text = new Intl.DateTimeFormat("ta-IN", { day: "numeric", month: "long", year: "numeric" }).format(now);
+          }
+          hijriEl.textContent = text.replace(/\s*AH$/, " ஹிஜ்ரி");
+        }
+
+        /* Card glare follows the pointer; gentle tilt for feature + poster */
+        if (!reduceMotion && finePointer) {
+          document.querySelectorAll(".card, .quick-link").forEach((el) => {
+            el.addEventListener("pointermove", (event) => {
+              const rect = el.getBoundingClientRect();
+              el.style.setProperty("--mx", ((event.clientX - rect.left) / rect.width * 100) + "%");
+              el.style.setProperty("--my", ((event.clientY - rect.top) / rect.height * 100) + "%");
+            }, { passive: true });
+          });
+          document.querySelectorAll(".quran-feature-card, .poster-link").forEach((el) => {
+            let frame = 0;
+            el.addEventListener("pointermove", (event) => {
+              if (frame) return;
+              frame = requestAnimationFrame(() => {
+                frame = 0;
+                const rect = el.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                el.style.transform = "perspective(1100px) rotateX(" + ((0.5 - y) * 3.5).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 3.5).toFixed(2) + "deg) translateY(-3px)";
+              });
+            }, { passive: true });
+            el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+          });
+          /* Hero parallax layers */
+          const hero = document.querySelector(".hero");
+          if (hero) {
+            let frame = 0;
+            hero.addEventListener("pointermove", (event) => {
+              if (frame) return;
+              frame = requestAnimationFrame(() => {
+                frame = 0;
+                const rect = hero.getBoundingClientRect();
+                hero.style.setProperty("--px", (((event.clientX - rect.left) / rect.width) - 0.5).toFixed(3));
+                hero.style.setProperty("--py", (((event.clientY - rect.top) / rect.height) - 0.5).toFixed(3));
+              });
+            }, { passive: true });
+            hero.addEventListener("pointerleave", () => {
+              hero.style.setProperty("--px", "0");
+              hero.style.setProperty("--py", "0");
+            });
+          }
+        }
+
+        /* Back to top */
+        const topBtn = document.getElementById("backToTop");
+        if (topBtn) {
+          const onScroll = () => topBtn.classList.toggle("show", window.scrollY > 600);
+          window.addEventListener("scroll", onScroll, { passive: true });
+          onScroll();
+          topBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
           });
         }
       })();

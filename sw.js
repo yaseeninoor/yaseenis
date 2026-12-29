@@ -1,4 +1,4 @@
-const CACHE_NAME = "yaseenis-shell-v1";
+const CACHE_NAME = "yaseenis-shell-v2";
 const CORE_URLS = [
   "/",
   "/index.html",
